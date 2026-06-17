@@ -5,6 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Privacy Policy - Dancing Feet</title>
     <style>
+        :root {
+            --bg: #0a0a0b;
+            --surface: #141416;
+            --surface-2: #1b1b1f;
+            --border: rgba(255,255,255,0.08);
+            --text: #f5f5f7;
+            --text-muted: #a1a1aa;
+            --text-dim: #6b6b73;
+            --accent: #f65754;
+            --accent-hover: #db3838;
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -14,44 +26,47 @@
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
             line-height: 1.6;
-            color: #333;
-            background: linear-gradient(135deg, #f65754 0%, #db3838 100%);
+            color: var(--text-muted);
+            background: var(--bg);
             min-height: 100vh;
             padding: 40px 20px;
+            -webkit-font-smoothing: antialiased;
         }
 
         .container {
             max-width: 700px;
             margin: 0 auto;
-            background: #fff;
+            background: var(--surface);
+            border: 1px solid var(--border);
             border-radius: 16px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
             padding: 40px;
         }
 
         h1 {
-            color: #db3838;
+            color: var(--text);
             margin-bottom: 8px;
             font-size: 28px;
+            letter-spacing: -0.02em;
         }
 
         .subtitle {
-            color: #666;
+            color: var(--text-dim);
             margin-bottom: 30px;
             font-size: 14px;
         }
 
         h2 {
-            color: #333;
+            color: var(--text);
             font-size: 20px;
             margin-top: 30px;
             margin-bottom: 15px;
             padding-bottom: 8px;
-            border-bottom: 2px solid #f65754;
+            border-bottom: 1px solid var(--border);
         }
 
         h3 {
-            color: #444;
+            color: var(--text);
             font-size: 16px;
             margin-top: 20px;
             margin-bottom: 10px;
@@ -59,7 +74,7 @@
 
         p {
             margin-bottom: 15px;
-            color: #555;
+            color: var(--text-muted);
         }
 
         ul {
@@ -69,19 +84,20 @@
 
         li {
             margin-bottom: 10px;
-            color: #555;
+            color: var(--text-muted);
         }
 
         .highlight-box {
-            background: #ffebee;
-            border-left: 4px solid #f65754;
+            background: rgba(246,87,84,0.08);
+            border-left: 4px solid var(--accent);
             padding: 15px;
             margin: 20px 0;
             border-radius: 0 8px 8px 0;
         }
 
         .info-box {
-            background: #f5f5f5;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
             border-radius: 10px;
             padding: 20px;
             margin: 20px 0;
@@ -90,14 +106,18 @@
         .footer {
             margin-top: 40px;
             padding-top: 20px;
-            border-top: 1px solid #eee;
+            border-top: 1px solid var(--border);
             text-align: center;
-            color: #888;
+            color: var(--text-dim);
             font-size: 14px;
         }
 
         a {
-            color: #db3838;
+            color: var(--accent);
+        }
+
+        a:hover {
+            color: var(--accent-hover);
         }
 
         table {
@@ -109,17 +129,17 @@
         th, td {
             text-align: left;
             padding: 12px;
-            border-bottom: 1px solid #eee;
+            border-bottom: 1px solid var(--border);
         }
 
         th {
-            background: #ffebee;
-            color: #333;
+            background: var(--surface-2);
+            color: var(--text);
             font-weight: 600;
         }
 
         tr:hover {
-            background: #fafafa;
+            background: rgba(255,255,255,0.03);
         }
     </style>
 </head>
@@ -204,7 +224,7 @@
                 <li>Withdraw consent at any time</li>
             </ul>
         </div>
-        <p>To exercise these rights, please contact us at <a href="mailto:xyzeee.code@gmail.com">xyzeee.code@gmail.com</a></p>
+        <p>To exercise these rights, please contact us at <a href="mailto:info@xyzeee.io">info@xyzeee.io</a></p>
 
         <h2>Data Security</h2>
         <p>We implement appropriate technical and organizational measures to protect your personal data against unauthorized access, alteration, disclosure, or destruction. However, no method of transmission over the Internet is 100% secure.</p>
@@ -221,11 +241,11 @@
         <h2>Contact Us</h2>
         <p>If you have any questions about this Privacy Policy or our data practices, please contact us at:</p>
         <div class="info-box">
-            <p style="margin: 0;"><strong>Email:</strong> <a href="mailto:xyzeee.code@gmail.com">xyzeee.code@gmail.com</a></p>
+            <p style="margin: 0;"><strong>Email:</strong> <a href="mailto:info@xyzeee.io">info@xyzeee.io</a></p>
         </div>
 
         <div class="footer">
-            <p>&copy; 2025 Dancing Feet. All rights reserved.</p>
+            <p>&copy; 2026 Dancing Feet. All rights reserved.</p>
         </div>
     </div>
 </body>

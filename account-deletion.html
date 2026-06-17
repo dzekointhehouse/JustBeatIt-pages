@@ -5,6 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Account Deletion - Dancing Feet</title>
     <style>
+        :root {
+            --bg: #0a0a0b;
+            --surface: #141416;
+            --surface-2: #1b1b1f;
+            --border: rgba(255,255,255,0.08);
+            --text: #f5f5f7;
+            --text-muted: #a1a1aa;
+            --text-dim: #6b6b73;
+            --accent: #f65754;
+            --accent-hover: #db3838;
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -14,45 +26,48 @@
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
             line-height: 1.6;
-            color: #333;
-            background: linear-gradient(135deg, #f65754 0%, #db3838 100%);
+            color: var(--text-muted);
+            background: var(--bg);
             min-height: 100vh;
             padding: 40px 20px;
+            -webkit-font-smoothing: antialiased;
         }
 
         .container {
             max-width: 700px;
             margin: 0 auto;
-            background: #fff;
+            background: var(--surface);
+            border: 1px solid var(--border);
             border-radius: 16px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
             padding: 40px;
         }
 
         h1 {
-            color: #db3838;
+            color: var(--text);
             margin-bottom: 8px;
             font-size: 28px;
+            letter-spacing: -0.02em;
         }
 
         .subtitle {
-            color: #666;
+            color: var(--text-dim);
             margin-bottom: 30px;
             font-size: 14px;
         }
 
         h2 {
-            color: #333;
+            color: var(--text);
             font-size: 20px;
             margin-top: 30px;
             margin-bottom: 15px;
             padding-bottom: 8px;
-            border-bottom: 2px solid #f65754;
+            border-bottom: 1px solid var(--border);
         }
 
         p {
             margin-bottom: 15px;
-            color: #555;
+            color: var(--text-muted);
         }
 
         .email-box {
@@ -82,11 +97,12 @@
 
         li {
             margin-bottom: 10px;
-            color: #555;
+            color: var(--text-muted);
         }
 
         .steps {
-            background: #f8f9fa;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
             border-radius: 10px;
             padding: 20px;
             margin: 20px 0;
@@ -102,8 +118,12 @@
             margin-bottom: 0;
         }
 
+        .step span:not(.step-number) {
+            color: var(--text-muted);
+        }
+
         .step-number {
-            background: #f65754;
+            background: var(--accent);
             color: #fff;
             width: 28px;
             height: 28px;
@@ -118,15 +138,15 @@
         }
 
         .info-box {
-            background: #ffebee;
-            border-left: 4px solid #f65754;
+            background: rgba(246,87,84,0.08);
+            border-left: 4px solid var(--accent);
             padding: 15px;
             margin: 20px 0;
             border-radius: 0 8px 8px 0;
         }
 
         .warning-box {
-            background: #fff3e0;
+            background: rgba(255,152,0,0.10);
             border-left: 4px solid #ff9800;
             padding: 15px;
             margin: 20px 0;
@@ -136,14 +156,18 @@
         .footer {
             margin-top: 40px;
             padding-top: 20px;
-            border-top: 1px solid #eee;
+            border-top: 1px solid var(--border);
             text-align: center;
-            color: #888;
+            color: var(--text-dim);
             font-size: 14px;
         }
 
         a {
-            color: #db3838;
+            color: var(--accent);
+        }
+
+        a:hover {
+            color: var(--accent-hover);
         }
     </style>
 </head>
@@ -156,7 +180,7 @@
         <p>To request deletion of your Dancing Feet account and associated data, please send an email to:</p>
 
         <div class="email-box">
-            <a href="mailto:xyzeee.code@gmail.com?subject=Account%20Deletion%20Request">xyzeee.code@gmail.com</a>
+            <a href="mailto:info@xyzeee.io?subject=Account%20Deletion%20Request">info@xyzeee.io</a>
         </div>
 
         <h2>Required Information</h2>
@@ -207,10 +231,10 @@
         <p>Retained data will be kept only as long as legally required.</p>
 
         <h2>Questions?</h2>
-        <p>If you have any questions about the deletion process or your data, please contact us at <a href="mailto:xyzeee.code@gmail.com">xyzeee.code@gmail.com</a></p>
+        <p>If you have any questions about the deletion process or your data, please contact us at <a href="mailto:info@xyzeee.io">info@xyzeee.io</a></p>
 
         <div class="footer">
-            <p>&copy; 2025 Dancing Feet. All rights reserved.</p>
+            <p>&copy; 2026 Dancing Feet. All rights reserved.</p>
         </div>
     </div>
 </body>

@@ -5,6 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dancing Feet - Move to the Beat</title>
     <style>
+        :root {
+            --bg: #0a0a0b;
+            --surface: #141416;
+            --surface-2: #1b1b1f;
+            --border: rgba(255,255,255,0.08);
+            --text: #f5f5f7;
+            --text-muted: #a1a1aa;
+            --text-dim: #6b6b73;
+            --accent: #f65754;
+            --accent-hover: #db3838;
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -14,9 +26,10 @@
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
             line-height: 1.6;
-            color: #333;
-            background: linear-gradient(135deg, #f65754 0%, #db3838 100%);
+            color: var(--text);
+            background: var(--bg);
             min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
         }
 
         .hero {
@@ -25,95 +38,87 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 40px 20px;
+            padding: 80px 20px 60px;
             text-align: center;
             position: relative;
             overflow: hidden;
         }
 
+        /* single subtle accent glow behind the hero */
         .hero::before {
             content: '';
             position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 50%);
-            animation: pulse 8s ease-in-out infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); opacity: 0.5; }
-            50% { transform: scale(1.1); opacity: 0.3; }
-        }
-
-        .logo {
-            width: 120px;
-            height: 120px;
-            background: #fff;
-            border-radius: 28px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 30px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-            position: relative;
-            z-index: 1;
-        }
-
-        .logo-icon {
-            font-size: 60px;
+            top: -10%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 700px;
+            height: 700px;
+            max-width: 120vw;
+            background: radial-gradient(circle, rgba(246,87,84,0.10) 0%, transparent 60%);
+            pointer-events: none;
         }
 
         .hero-content {
             position: relative;
             z-index: 1;
+            max-width: 100%;
+        }
+
+        .eyebrow {
+            font-size: 13px;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            margin-bottom: 18px;
         }
 
         h1 {
-            font-size: 48px;
+            font-size: 56px;
             font-weight: 700;
-            color: #fff;
-            margin-bottom: 15px;
-            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            color: var(--text);
+            margin-bottom: 18px;
+            letter-spacing: -0.03em;
+            line-height: 1.05;
         }
 
         .tagline {
-            font-size: 22px;
-            color: rgba(255,255,255,0.95);
-            margin-bottom: 40px;
-            font-weight: 300;
+            font-size: 20px;
+            color: var(--text-muted);
+            margin: 0 auto 44px;
+            font-weight: 400;
+            max-width: 560px;
         }
 
         .store-buttons {
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 20px;
-            margin-bottom: 60px;
+            gap: 16px;
+            margin-bottom: 70px;
         }
 
         .store-btn {
             display: flex;
             align-items: center;
             gap: 12px;
-            background: #000;
-            color: #fff;
-            padding: 14px 28px;
-            border-radius: 12px;
+            background: var(--surface);
+            color: var(--text);
+            padding: 14px 26px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
             text-decoration: none;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
         }
 
         .store-btn:hover {
             transform: translateY(-3px);
-            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+            border-color: rgba(255,255,255,0.2);
+            background: var(--surface-2);
         }
 
         .store-btn svg {
-            width: 28px;
-            height: 28px;
+            width: 26px;
+            height: 26px;
         }
 
         .store-btn-text {
@@ -122,28 +127,31 @@
 
         .store-btn-text small {
             font-size: 11px;
-            opacity: 0.8;
+            color: var(--text-muted);
             display: block;
         }
 
         .store-btn-text span {
-            font-size: 18px;
+            font-size: 17px;
             font-weight: 600;
         }
 
         .app-preview-container {
             display: flex;
-            gap: 20px;
-            margin: 40px 0;
+            gap: 28px;
+            margin: 10px 0;
             position: relative;
             z-index: 1;
+            /* bounded to the parent (never the full 100vw) so it can't widen
+               .hero-content and get clipped by hero's overflow:hidden */
+            width: 100%;
             overflow-x: auto;
             overflow-y: hidden;
             scroll-snap-type: x mandatory;
             -webkit-overflow-scrolling: touch;
-            padding: 20px;
-            border-radius: 10px;
-            max-width: 100vw;
+            /* overflow-x: auto forces overflow-y to clip, so the generous vertical
+               padding gives the screenshot glow room and stops it being cropped */
+            padding: 64px 20px 56px;
             scrollbar-width: none;
             -ms-overflow-style: none;
         }
@@ -154,41 +162,72 @@
 
         .app-preview {
             flex: 0 0 auto;
-            width: 220px;
-            border-radius: 20px;
-            box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+            width: 230px;
             scroll-snap-align: center;
         }
 
-        .description {
-            background: #fff;
-            max-width: 800px;
+        .app-preview img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 28px;
+            /* soft lamp glow from above + gentle ambient halo + grounding shadow */
+            box-shadow:
+                0 -6px 70px rgba(255,255,255,0.05),
+                0 0 45px rgba(255,255,255,0.035),
+                0 36px 80px -18px rgba(0,0,0,0.8);
+        }
+
+        .features {
+            max-width: 900px;
             margin: 0 auto;
-            padding: 60px 40px;
-            border-radius: 24px 24px 0 0;
-            position: relative;
-            z-index: 1;
+            padding: 80px 24px 100px;
         }
 
-        .description h2 {
-            color: #db3838;
-            font-size: 28px;
-            margin-bottom: 20px;
+        .features h2 {
             text-align: center;
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 12px;
         }
 
-        .description p {
-            color: #555;
+        .features .sub {
+            text-align: center;
+            color: var(--text-muted);
+            max-width: 560px;
+            margin: 0 auto 56px;
+            font-size: 17px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .feature-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 28px 24px;
+        }
+
+        .feature-card h3 {
             font-size: 18px;
-            text-align: center;
-            max-width: 600px;
-            margin: 0 auto 40px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .feature-card p {
+            color: var(--text-muted);
+            font-size: 15px;
         }
 
         footer {
-            background: #fff;
-            padding: 40px 20px;
-            border-top: 1px solid #eee;
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            padding: 48px 20px;
         }
 
         .footer-links {
@@ -196,89 +235,73 @@
             flex-wrap: wrap;
             justify-content: center;
             gap: 30px;
-            margin-bottom: 30px;
+            margin-bottom: 26px;
         }
 
         .footer-links a {
-            color: #666;
+            color: var(--text-muted);
             text-decoration: none;
             font-size: 14px;
-            transition: color 0.3s ease;
+            transition: color 0.25s ease;
         }
 
         .footer-links a:hover {
-            color: #db3838;
+            color: var(--text);
         }
 
         .footer-bottom {
             text-align: center;
-            color: #888;
+            color: var(--text-dim);
             font-size: 14px;
         }
 
         .footer-bottom a {
-            color: #db3838;
+            color: var(--accent);
             text-decoration: none;
         }
 
-        @media (max-width: 900px) {
-            .app-preview-container {
-                padding: 20px 40px;
-            }
+        .footer-bottom a:hover {
+            color: var(--accent-hover);
+        }
 
+        @media (max-width: 900px) {
+            .feature-grid {
+                grid-template-columns: repeat(2, 1fr);
+                max-width: 620px;
+                margin: 0 auto;
+            }
             .app-preview {
-                width: 180px;
+                width: 240px;
             }
         }
 
         @media (max-width: 600px) {
             h1 {
-                font-size: 36px;
+                font-size: 40px;
             }
-
             .tagline {
-                font-size: 18px;
-                padding: 0 10px;
+                font-size: 17px;
+                padding: 0 6px;
             }
-
-            .logo {
-                width: 100px;
-                height: 100px;
-                border-radius: 24px;
-            }
-
-            .logo-icon {
-                font-size: 48px;
-            }
-
-            .feature {
-                padding: 12px 20px;
-                font-size: 14px;
-            }
-
             .store-btn {
                 padding: 12px 20px;
             }
-
             .app-preview-container {
-                padding: 20px 20px;
-                gap: 15px;
+                gap: 18px;
+                padding: 48px 16px 40px;
             }
-
             .app-preview {
-                width: 160px;
+                width: min(78vw, 320px);
             }
-
-            .description {
-                padding: 40px 25px;
+            .features {
+                padding: 56px 20px 72px;
             }
-
-            .description h2 {
-                font-size: 24px;
+            .features h2 {
+                font-size: 26px;
             }
-
-            .description p {
-                font-size: 16px;
+            .feature-grid {
+                grid-template-columns: 1fr;
+                max-width: 420px;
             }
         }
     </style>
@@ -286,16 +309,9 @@
 <body>
     <section class="hero">
         <div class="hero-content">
+            <p class="eyebrow">Move to the Beat</p>
             <h1>Dancing Feet</h1>
             <p class="tagline">Your all-in-one dance companion for events, practice sessions, and learning content.</p>
-
-            <div class="app-preview-container">
-                <img src="app-screenshot.jpeg" alt="Dancing Feet App Preview" class="app-preview">
-                <img src="app-screenshot2.jpeg" alt="Dancing Feet App Preview" class="app-preview">
-                <img src="app-screenshot5.jpeg" alt="Dancing Feet App Preview" class="app-preview">
-                <img src="app-screenshot4.jpeg" alt="Dancing Feet App Preview" class="app-preview">
-                <img src="app-screenshot3.jpeg" alt="Dancing Feet App Preview" class="app-preview">
-            </div>
 
             <div class="store-buttons">
                 <a href="https://apps.apple.com/app/dancing-feet/id6752291467" class="store-btn" target="_blank" rel="noopener">
@@ -317,6 +333,46 @@
                     </div>
                 </a>
             </div>
+
+            <div class="app-preview-container">
+                <div class="app-preview"><img src="screenshots/home.jpg" alt="Dancing Feet home dashboard" width="498" height="1080" decoding="async"></div>
+                <div class="app-preview"><img src="screenshots/activities.jpg" alt="Track your dance activities" width="498" height="1080" decoding="async"></div>
+                <div class="app-preview"><img src="screenshots/goals.jpg" alt="Set and track dance goals" width="498" height="1080" loading="lazy" decoding="async"></div>
+                <div class="app-preview"><img src="screenshots/explore.jpg" alt="Explore dance events" width="498" height="1080" loading="lazy" decoding="async"></div>
+                <div class="app-preview"><img src="screenshots/collections.jpg" alt="Organize learning collections" width="498" height="1080" loading="lazy" decoding="async"></div>
+                <div class="app-preview"><img src="screenshots/templates.jpg" alt="Reusable activity templates" width="498" height="1080" loading="lazy" decoding="async"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features" id="features">
+        <h2>Everything in one place</h2>
+        <p class="sub">Plan your week, keep track of classes and socials, and grow your skills — all from a single, focused app.</p>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <h3>Track activities</h3>
+                <p>Log classes, socials, and solo practice in one place, and see everything that's coming up at a glance.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Set goals</h3>
+                <p>Break big ambitions into milestones and tasks, and watch your progress build over the weeks.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Explore events</h3>
+                <p>Discover congresses, workshops, and socials near you, and save the ones you don't want to miss.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Share with friends</h3>
+                <p>Share activities and events with friends in a tap, and see who's going before you sign up.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Build workouts</h3>
+                <p>Create structured workouts and drill your moves with reusable practice routines and templates.</p>
+            </div>
+            <div class="feature-card">
+                <h3>For teachers</h3>
+                <p>Plan a whole semester, organize your classes and collections, and keep every student on track.</p>
+            </div>
         </div>
     </section>
 
@@ -328,8 +384,8 @@
             <a href="account-deletion.html">Account Deletion</a>
         </div>
         <div class="footer-bottom">
-            <p>&copy; 2025 Dancing Feet. All rights reserved.</p>
-            <p>Contact: <a href="mailto:xyzeee.code@gmail.com">xyzeee.code@gmail.com</a></p>
+            <p>&copy; 2026 Dancing Feet. All rights reserved.</p>
+            <p>Contact: <a href="mailto:info@xyzeee.io">info@xyzeee.io</a></p>
         </div>
     </footer>
 </body>
