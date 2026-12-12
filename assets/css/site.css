@@ -181,6 +181,10 @@ body.handoff {
 .handoff p { color: var(--df-text-soft); margin-bottom: var(--df-s6); line-height: 1.5; }
 .handoff .btn { width: 100%; max-width: 320px; }
 .handoff .btn-primary { margin-bottom: var(--df-s3); }
+/* Show each [data-show] element only on the platforms it lists (set by share.js; no JS reads as desktop) */
+[data-platform="android"] .handoff [data-show]:not([data-show~="android"]),
+[data-platform="ios"] .handoff [data-show]:not([data-show~="ios"]),
+:root:not([data-platform="android"]):not([data-platform="ios"]) .handoff [data-show]:not([data-show~="desktop"]) { display: none; }
 
 /* ---------- Responsive and motion ---------- */
 @media (max-width: 980px) {

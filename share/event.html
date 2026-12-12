@@ -1,50 +1,26 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-deeplink="/share/event">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dancing Feet - Dance Event</title>
   <meta name="apple-itunes-app" content="app-id=6752291467, app-argument=https://dancingfeet.app/share/event">
+  <script src="/assets/js/share.js?v=3"></script>
   <link rel="icon" href="/assets/img/favicon.png">
   <meta name="theme-color" content="#08090b">
   <link rel="preload" href="/assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/tokens.css">
-  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/site.css?v=3">
 </head>
 <body class="handoff">
   <div class="container">
     <img class="app-icon" src="/assets/img/icon.png" alt="" width="76" height="76">
     <h1>Dancing Feet</h1>
-    <p>Someone shared a dance event with you.</p>
-    <a id="open-app" class="btn btn-primary btn-lg" href="#">Open in App</a>
-    <a id="store-link" class="btn btn-ghost btn-lg" href="#">Don’t have the app? Download it</a>
+    <p>Someone shared a dance event with you. <span data-show="desktop">On a computer? Open this link on your phone to see it in the app.</span></p>
+    <a id="open-app" class="btn btn-primary btn-lg" data-show="android" href="#">Open in App</a>
+    <a class="btn btn-primary btn-lg" data-show="ios desktop" href="https://apps.apple.com/app/dancing-feet/id6752291467">Download on the App Store</a>
+    <a id="play-link" class="btn btn-ghost btn-lg" data-show="android desktop" href="https://play.google.com/store/apps/details?id=com.elvirdzeko.dancingfeet">Get it on Google Play</a>
   </div>
-  <script>
-    (function() {
-      var ua = navigator.userAgent || navigator.vendor || window.opera;
-      var isIOS = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
-      var storeLink = document.getElementById('store-link');
-      var openApp = document.getElementById('open-app');
-      var query = window.location.search;
-
-      if (isIOS) {
-        storeLink.href = 'https://apps.apple.com/app/dancing-feet/id6752291467';
-        storeLink.textContent = "Don’t have the app? App Store";
-        openApp.href = storeLink.href;
-        openApp.textContent = 'Download on the App Store';
-      } else {
-        storeLink.href = 'https://play.google.com/store/apps/details?id=com.elvirdzeko.dancingfeet';
-        storeLink.textContent = "Don’t have the app? Google Play";
-        openApp.href = 'intent://dancingfeet.app/share/event' + query
-          + '#Intent;scheme=https;package=com.elvirdzeko.dancingfeet;end';
-      }
-
-      // Auto-attempt to open the app
-      if (!isIOS) {
-        window.location.href = openApp.href;
-      }
-    })();
-  </script>
 </body>
 </html>

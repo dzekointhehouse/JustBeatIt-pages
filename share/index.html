@@ -4,32 +4,22 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dancing Feet - Open in App</title>
+  <script src="/assets/js/share.js?v=3"></script>
   <link rel="icon" href="/assets/img/favicon.png">
   <meta name="theme-color" content="#08090b">
   <link rel="preload" href="/assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/tokens.css">
-  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/site.css?v=3">
 </head>
 <body class="handoff">
   <div class="container">
     <img class="app-icon" src="/assets/img/icon.png" alt="" width="76" height="76">
     <h1>Dancing Feet</h1>
-    <p>Track your dance events, practices, and learning content.</p>
-    <a id="store-link" class="btn btn-primary btn-lg" href="#">Download App</a>
+    <p>Track your dance events, practices, and learning content. <span data-show="desktop">Get it on your phone.</span></p>
+    <a class="btn btn-primary btn-lg" data-show="ios desktop" href="https://apps.apple.com/app/dancing-feet/id6752291467">Download on the App Store</a>
+    <a class="btn btn-primary btn-lg" data-show="android" href="https://play.google.com/store/apps/details?id=com.elvirdzeko.dancingfeet">Get it on Google Play</a>
+    <a class="btn btn-ghost btn-lg" data-show="desktop" href="https://play.google.com/store/apps/details?id=com.elvirdzeko.dancingfeet">Get it on Google Play</a>
   </div>
-  <script>
-    (function() {
-      var ua = navigator.userAgent || navigator.vendor || window.opera;
-      var link = document.getElementById('store-link');
-      if (/iPad|iPhone|iPod/.test(ua) && !window.MSStream) {
-        link.href = 'https://apps.apple.com/app/dancing-feet/id6752291467';
-        link.textContent = 'Download on the App Store';
-      } else {
-        link.href = 'https://play.google.com/store/apps/details?id=com.elvirdzeko.dancingfeet';
-        link.textContent = 'Get it on Google Play';
-      }
-    })();
-  </script>
 </body>
 </html>
