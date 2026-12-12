@@ -14,7 +14,8 @@
 .hero .fine, .hero .chips { margin-top: 34px; }
 
 /* Three phones fanned out; sized to their column so they never cover the text */
-.fan { position: relative; container-type: inline-size; --pw: min(270px, 42cqw); height: calc(var(--pw) * 2.3); }
+/* The fan is its own container, so its height comes from aspect-ratio (2.3 x 42%) capped at the 270px phone size */
+.fan { position: relative; container-type: inline-size; --pw: min(270px, 42cqw); aspect-ratio: 1 / .966; max-height: 621px; }
 .fan .phone { position: absolute; width: var(--pw); top: 50%; left: 50%; }
 .fan .p1 { transform: translate(-50%, -50%); z-index: 3; }
 .fan .p2 { transform: translate(-118%, -44%) rotate(-7deg) scale(.86); z-index: 2; opacity: .92; }
@@ -67,13 +68,14 @@
 .pair .phone { align-self: end; }
 
 /* Goals strip */
-.goals { overflow: hidden; padding: 100px 0; border-block: 1px solid var(--df-line); background: radial-gradient(40% 60% at 85% 50%, rgba(140, 60, 190, .1), transparent 70%), var(--df-bg-raised); }
+.goals { --goals-pad: 100px; overflow: hidden; padding: var(--goals-pad) 0; border-block: 1px solid var(--df-line); background: radial-gradient(40% 60% at 85% 50%, rgba(140, 60, 190, .1), transparent 70%), var(--df-bg-raised); }
 .goals .wrap { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .6fr) minmax(0, .6fr); gap: var(--df-s6); align-items: end; }
 .goals .intro { margin: var(--df-s4) 0 var(--df-s5); }
 .rows { list-style: none; display: grid; gap: var(--df-s3); }
 .rows li { padding: 14px 18px; border-radius: var(--df-r-sm); background: var(--df-fill); border: 1px solid var(--df-line); font-size: 15px; color: var(--df-text-soft); }
 .rows b { color: var(--df-text); font-weight: 600; }
-.goals .phone { margin-bottom: -100px; }
+.goals .phone { margin-bottom: calc(-1 * var(--goals-pad)); }
+.goals .phone.stats img { object-position: 50% 62%; }
 
 /* Final call to action */
 .cta { position: relative; overflow: hidden; text-align: center; padding: 120px 0 130px; background: radial-gradient(45% 60% at 50% 100%, rgba(232, 67, 106, .2), transparent 70%), radial-gradient(45% 55% at 50% 0%, rgba(140, 60, 190, .2), transparent 70%), linear-gradient(180deg, var(--df-bg), #0e0b12); }
@@ -81,6 +83,9 @@
 .cta .lead { margin: 18px auto 34px; }
 .cta .stores { justify-content: center; }
 
+@media (max-width: 1180px) {
+  .pair .card { grid-template-columns: minmax(0, 1fr) minmax(140px, 40%); }
+}
 @media (max-width: 980px) {
   .hero .wrap, .row .wrap { grid-template-columns: minmax(0, 1fr); }
   .hero .wrap { padding-top: 48px; padding-bottom: 40px; gap: 12px; }
@@ -92,9 +97,10 @@
   .goals .text { grid-column: 1 / -1; }
 }
 @media (max-width: 600px) {
-  .fan { --pw: 210px; height: 470px; }
+  .fan { --pw: 210px; aspect-ratio: auto; height: 470px; }
   .media .phone { width: 250px; }
-  .row, .pair, .wide, .goals { padding: var(--df-section-sm) 0; }
+  .row, .pair, .wide { padding: var(--df-section-sm) 0; }
+  .goals { --goals-pad: var(--df-section-sm); }
   .tiles { gap: var(--df-s3); }
   .tile { padding: 18px; }
   .goals .wrap { gap: var(--df-s4); }

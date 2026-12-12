@@ -155,6 +155,11 @@ body.doc { min-height: 100vh; display: flex; flex-direction: column; }
 .doc .info-box > :last-child, .doc .highlight-box > :last-child, .doc .response-time > :last-child, .doc .warning-box > :last-child { margin-bottom: 0; }
 /* Contact address, shown as a .btn-primary */
 .doc .email-box { margin: 20px 0; padding: 24px; text-align: center; border-radius: var(--df-r-md); background: var(--df-fill); border: 1px solid var(--df-line); }
+/* Tables */
+.doc table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: var(--df-small); }
+.doc th, .doc td { text-align: left; padding: var(--df-s3); border-bottom: 1px solid var(--df-line); }
+.doc th { color: var(--df-text); font-weight: 600; background: var(--df-fill); }
+.doc td { color: var(--df-text-soft); }
 /* Numbered steps */
 .doc .steps { display: grid; gap: var(--df-s3); margin: 20px 0; }
 .doc .step { display: flex; gap: 14px; align-items: center; padding: 14px 16px; border-radius: var(--df-r-sm); background: var(--df-fill); border: 1px solid var(--df-line); color: var(--df-text-soft); }

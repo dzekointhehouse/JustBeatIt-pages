@@ -24,10 +24,10 @@ subfolders such as `/share/` work. Don't add page-level `<style>` blocks; add a 
 - **Marketing** (`index.html`): `site-nav`, sections built from `.wrap`, `site-footer`.
 - **Document** (`<body class="doc">`): support, privacy, terms, account deletion. Keep the existing
   markup (`.container`, `.subtitle`, `.section-number`, `.info-box`, `.highlight-box`,
-  `.warning-box`, `.response-time`, `.email-box`, `.steps`); `site.css` styles it. Wrap the content
+  `.warning-box`, `.response-time`, `.email-box` with a `.btn-primary` link, `.steps`, `table`); `site.css` styles it. Wrap the content
   in `<main>` between the shared nav and footer.
 - **Handoff** (`<body class="handoff">`): the `/share/` pages that open the app or send people to
-  the store. Centered, app icon, one white `.btn`, an optional `.btn-secondary`, a short `.note`.
+  the store. Centered, app icon, one `.btn.btn-primary.btn-lg` and an optional `.btn.btn-ghost.btn-lg`.
 
 ## Color rules
 
