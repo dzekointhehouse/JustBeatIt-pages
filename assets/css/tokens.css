@@ -1,0 +1,70 @@
+/* Dancing Feet web design tokens.
+   The single source of colors, type, spacing and effects for every page.
+   Values mirror the app (lib/src/core/theme/theme_constants.dart): the
+   dark action surface, the pink and purple glows, Poppins. See STYLE.md. */
+:root {
+  color-scheme: dark;
+
+  /* Surfaces, darkest first */
+  --df-bg: #08090b;            /* page background */
+  --df-bg-raised: #0c0d0f;     /* full-width bands that sit apart */
+  --df-surface: #0f1013;       /* strips, footers */
+  --df-card-top: #141518;      /* card gradient start */
+  --df-card-bottom: #0d0e10;   /* card gradient end */
+  --df-inset: #121316;         /* icon wells, inputs */
+  --df-fill: rgba(255, 255, 255, .045); /* subtle filled rows */
+  --df-line: rgba(255, 255, 255, .09);  /* hairlines and card borders */
+  --df-line-strong: rgba(255, 255, 255, .18);
+
+  /* Text: always white on dark, three steps */
+  --df-text: #ffffff;
+  --df-text-soft: rgba(255, 255, 255, .74); /* body copy */
+  --df-text-dim: rgba(255, 255, 255, .56);  /* secondary, captions (min 13px) */
+
+  /* Brand */
+  --df-pink: #e8436a;          /* glowPink: kickers, bullets, small accents */
+  --df-purple: #8c3cbe;        /* glowPurple: glows only, never text */
+  --df-violet: #c39bff;        /* headline accent: hero and final CTA only */
+  --df-success: #2fae7a;
+  --df-warning: #f6b93b;
+
+  /* Glows: the only way pink and purple appear as color fields */
+  --df-glow-purple: rgba(140, 60, 190, .22);
+  --df-glow-pink: rgba(232, 67, 106, .18);
+
+  /* Primary button: white-to-silver, dark label */
+  --df-btn-bg: linear-gradient(180deg, #ffffff 0%, #eceef1 55%, #cfd2d7 100%);
+  --df-btn-ink: #0b0c0e;
+
+  /* Device frame: silver titanium */
+  --df-frame: linear-gradient(135deg, #f4f5f7 0%, #a9adb4 18%, #e6e8eb 34%, #8d9198 52%, #d9dbdf 70%, #9a9ea5 86%, #eef0f2 100%);
+  --df-bezel: #050505;
+
+  /* Type */
+  --df-font: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --df-h1: clamp(36px, 5vw, 60px);
+  --df-h2: clamp(30px, 3.8vw, 46px);
+  --df-h3: 22px;
+  --df-lead: clamp(17px, 1.6vw, 19px);
+  --df-body: 16px;
+  --df-small: 14px;
+  --df-caption: 13px;          /* smallest size allowed */
+
+  /* Spacing (4px grid) */
+  --df-s1: 4px;  --df-s2: 8px;  --df-s3: 12px; --df-s4: 16px;
+  --df-s5: 24px; --df-s6: 32px; --df-s7: 48px; --df-s8: 72px;
+  --df-section: 110px;         /* vertical padding of a page section */
+  --df-section-sm: 80px;       /* the same on phones */
+  --df-max: 1180px;            /* content width */
+  --df-max-text: 760px;        /* reading width for documents */
+  --df-gutter: 24px;
+
+  /* Shape and depth */
+  --df-r-sm: 12px;
+  --df-r-md: 20px;
+  --df-r-lg: 28px;
+  --df-r-pill: 999px;
+  --df-shadow-lift: 0 40px 80px -24px rgba(0, 0, 0, .9);
+  --df-blur: blur(14px);
+  --df-ease: .2s ease;
+}

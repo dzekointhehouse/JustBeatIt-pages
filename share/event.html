@@ -5,52 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dancing Feet - Dance Event</title>
   <meta name="apple-itunes-app" content="app-id=6752291467, app-argument=https://dancingfeet.app/share/event">
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
-      color: #fff;
-      text-align: center;
-      padding: 24px;
-    }
-    .container { max-width: 400px; }
-    h1 { font-size: 28px; margin-bottom: 12px; }
-    p { font-size: 16px; color: #b0b0c0; margin-bottom: 32px; line-height: 1.5; }
-    .btn {
-      display: inline-block;
-      padding: 14px 32px;
-      background: #e94560;
-      color: #fff;
-      text-decoration: none;
-      border-radius: 12px;
-      font-size: 17px;
-      font-weight: 600;
-      transition: background 0.2s;
-      margin-bottom: 12px;
-    }
-    .btn:hover { background: #c73652; }
-    .btn-secondary {
-      display: inline-block;
-      padding: 12px 28px;
-      background: transparent;
-      color: #b0b0c0;
-      text-decoration: none;
-      border-radius: 12px;
-      font-size: 15px;
-      border: 1px solid #404060;
-      transition: border-color 0.2s;
-    }
-    .btn-secondary:hover { border-color: #b0b0c0; }
-    .note { font-size: 13px; color: #707080; margin-top: 24px; }
-  </style>
+  <link rel="icon" href="/assets/img/favicon.png">
+  <meta name="theme-color" content="#08090b">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/site.css">
 </head>
-<body>
+<body class="handoff">
   <div class="container">
+    <img class="app-icon" src="/assets/img/icon.png" alt="" width="76" height="76">
     <h1>Dancing Feet</h1>
     <p>Someone shared a dance event with you.</p>
     <a id="open-app" class="btn" href="#">Open in App</a>
