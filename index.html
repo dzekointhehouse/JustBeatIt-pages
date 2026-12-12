@@ -1,392 +1,217 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dancing Feet - Move to the Beat</title>
-    <style>
-        :root {
-            --bg: #0a0a0b;
-            --surface: #141416;
-            --surface-2: #1b1b1f;
-            --border: rgba(255,255,255,0.08);
-            --text: #f5f5f7;
-            --text-muted: #a1a1aa;
-            --text-dim: #6b6b73;
-            --accent: #f65754;
-            --accent-hover: #db3838;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
-            line-height: 1.6;
-            color: var(--text);
-            background: var(--bg);
-            min-height: 100vh;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 80px 20px 60px;
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        /* single subtle accent glow behind the hero */
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: -10%;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 700px;
-            height: 700px;
-            max-width: 120vw;
-            background: radial-gradient(circle, rgba(246,87,84,0.10) 0%, transparent 60%);
-            pointer-events: none;
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 1;
-            max-width: 100%;
-        }
-
-        .eyebrow {
-            font-size: 13px;
-            letter-spacing: 0.18em;
-            text-transform: uppercase;
-            color: var(--text-dim);
-            margin-bottom: 18px;
-        }
-
-        h1 {
-            font-size: 56px;
-            font-weight: 700;
-            color: var(--text);
-            margin-bottom: 18px;
-            letter-spacing: -0.03em;
-            line-height: 1.05;
-        }
-
-        .tagline {
-            font-size: 20px;
-            color: var(--text-muted);
-            margin: 0 auto 44px;
-            font-weight: 400;
-            max-width: 560px;
-        }
-
-        .store-buttons {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 16px;
-            margin-bottom: 70px;
-        }
-
-        .store-btn {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            background: var(--surface);
-            color: var(--text);
-            padding: 14px 26px;
-            border-radius: 14px;
-            border: 1px solid var(--border);
-            text-decoration: none;
-            transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
-        }
-
-        .store-btn:hover {
-            transform: translateY(-3px);
-            border-color: rgba(255,255,255,0.2);
-            background: var(--surface-2);
-        }
-
-        .store-btn svg {
-            width: 26px;
-            height: 26px;
-        }
-
-        .store-btn-text {
-            text-align: left;
-        }
-
-        .store-btn-text small {
-            font-size: 11px;
-            color: var(--text-muted);
-            display: block;
-        }
-
-        .store-btn-text span {
-            font-size: 17px;
-            font-weight: 600;
-        }
-
-        .app-preview-container {
-            display: flex;
-            gap: 28px;
-            margin: 10px 0;
-            position: relative;
-            z-index: 1;
-            /* bounded to the parent (never the full 100vw) so it can't widen
-               .hero-content and get clipped by hero's overflow:hidden */
-            width: 100%;
-            overflow-x: auto;
-            overflow-y: hidden;
-            scroll-snap-type: x mandatory;
-            -webkit-overflow-scrolling: touch;
-            /* overflow-x: auto forces overflow-y to clip, so the generous vertical
-               padding gives the screenshot glow room and stops it being cropped */
-            padding: 64px 20px 56px;
-            scrollbar-width: none;
-            -ms-overflow-style: none;
-        }
-
-        .app-preview-container::-webkit-scrollbar {
-            display: none;
-        }
-
-        .app-preview {
-            flex: 0 0 auto;
-            width: 230px;
-            scroll-snap-align: center;
-        }
-
-        .app-preview img {
-            width: 100%;
-            height: auto;
-            display: block;
-            border-radius: 28px;
-            /* soft lamp glow from above + gentle ambient halo + grounding shadow */
-            box-shadow:
-                0 -6px 70px rgba(255,255,255,0.05),
-                0 0 45px rgba(255,255,255,0.035),
-                0 36px 80px -18px rgba(0,0,0,0.8);
-        }
-
-        .features {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 80px 24px 100px;
-        }
-
-        .features h2 {
-            text-align: center;
-            font-size: 32px;
-            font-weight: 700;
-            letter-spacing: -0.02em;
-            margin-bottom: 12px;
-        }
-
-        .features .sub {
-            text-align: center;
-            color: var(--text-muted);
-            max-width: 560px;
-            margin: 0 auto 56px;
-            font-size: 17px;
-        }
-
-        .feature-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-        }
-
-        .feature-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 18px;
-            padding: 28px 24px;
-        }
-
-        .feature-card h3 {
-            font-size: 18px;
-            font-weight: 600;
-            margin-bottom: 8px;
-        }
-
-        .feature-card p {
-            color: var(--text-muted);
-            font-size: 15px;
-        }
-
-        footer {
-            background: var(--surface);
-            border-top: 1px solid var(--border);
-            padding: 48px 20px;
-        }
-
-        .footer-links {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 30px;
-            margin-bottom: 26px;
-        }
-
-        .footer-links a {
-            color: var(--text-muted);
-            text-decoration: none;
-            font-size: 14px;
-            transition: color 0.25s ease;
-        }
-
-        .footer-links a:hover {
-            color: var(--text);
-        }
-
-        .footer-bottom {
-            text-align: center;
-            color: var(--text-dim);
-            font-size: 14px;
-        }
-
-        .footer-bottom a {
-            color: var(--accent);
-            text-decoration: none;
-        }
-
-        .footer-bottom a:hover {
-            color: var(--accent-hover);
-        }
-
-        @media (max-width: 900px) {
-            .feature-grid {
-                grid-template-columns: repeat(2, 1fr);
-                max-width: 620px;
-                margin: 0 auto;
-            }
-            .app-preview {
-                width: 240px;
-            }
-        }
-
-        @media (max-width: 600px) {
-            h1 {
-                font-size: 40px;
-            }
-            .tagline {
-                font-size: 17px;
-                padding: 0 6px;
-            }
-            .store-btn {
-                padding: 12px 20px;
-            }
-            .app-preview-container {
-                gap: 18px;
-                padding: 48px 16px 40px;
-            }
-            .app-preview {
-                width: min(78vw, 320px);
-            }
-            .features {
-                padding: 56px 20px 72px;
-            }
-            .features h2 {
-                font-size: 26px;
-            }
-            .feature-grid {
-                grid-template-columns: 1fr;
-                max-width: 420px;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dancing Feet: the practice app for social dancers</title>
+  <meta name="description" content="Break down your songs, learn moves from video, keep every move you learn and find your next social. Free on iPhone, iPad and Android.">
+  <link rel="canonical" href="https://dancingfeet.app/">
+  <meta name="theme-color" content="#08090b">
+  <meta name="apple-itunes-app" content="app-id=6752291467">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Dancing Feet">
+  <meta property="og:title" content="Dancing Feet: the practice app for social dancers">
+  <meta property="og:description" content="Break down your songs, learn moves from video and find your next social.">
+  <meta property="og:url" content="https://dancingfeet.app/">
+  <meta property="og:image" content="https://dancingfeet.app/assets/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/home.css">
 </head>
 <body>
-    <section class="hero">
-        <div class="hero-content">
-            <p class="eyebrow">Move to the Beat</p>
-            <h1>Dancing Feet</h1>
-            <p class="tagline">Your all-in-one dance companion for events, practice sessions, and learning content.</p>
 
-            <div class="store-buttons">
-                <a href="https://apps.apple.com/app/dancing-feet/id6752291467" class="store-btn" target="_blank" rel="noopener">
-                    <svg viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
-                    </svg>
-                    <div class="store-btn-text">
-                        <small>Download on the</small>
-                        <span>App Store</span>
-                    </div>
-                </a>
-                <a href="https://play.google.com/store/apps/details?id=com.elvirdzeko.dancingfeet" class="store-btn" target="_blank" rel="noopener">
-                    <svg viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.6 3,21.09 3,20.5M16.81,15.12L6.05,21.34L14.54,12.85L16.81,15.12M20.16,10.81C20.5,11.08 20.75,11.5 20.75,12C20.75,12.5 20.53,12.9 20.18,13.18L17.89,14.5L15.39,12L17.89,9.5L20.16,10.81M6.05,2.66L16.81,8.88L14.54,11.15L6.05,2.66Z"/>
-                    </svg>
-                    <div class="store-btn-text">
-                        <small>Get it on</small>
-                        <span>Google Play</span>
-                    </div>
-                </a>
-            </div>
+  <nav class="site-nav" aria-label="Main">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/assets/img/icon.png" alt="" width="34" height="34">Dancing Feet</a>
+      <ul>
+        <li><a href="#music">Music</a></li>
+        <li><a href="#video">Video</a></li>
+        <li><a href="#moves">Moves</a></li>
+        <li><a href="#social">Socials</a></li>
+        <li><a href="#goals">Goals</a></li>
+      </ul>
+      <a class="btn btn-primary" href="#download">Get the app</a>
+    </div>
+  </nav>
 
-            <div class="app-preview-container">
-                <div class="app-preview"><img src="screenshots/home.jpg" alt="Dancing Feet home dashboard" width="498" height="1080" decoding="async"></div>
-                <div class="app-preview"><img src="screenshots/activities.jpg" alt="Track your dance activities" width="498" height="1080" decoding="async"></div>
-                <div class="app-preview"><img src="screenshots/goals.jpg" alt="Set and track dance goals" width="498" height="1080" loading="lazy" decoding="async"></div>
-                <div class="app-preview"><img src="screenshots/explore.jpg" alt="Explore dance events" width="498" height="1080" loading="lazy" decoding="async"></div>
-                <div class="app-preview"><img src="screenshots/collections.jpg" alt="Organize learning collections" width="498" height="1080" loading="lazy" decoding="async"></div>
-                <div class="app-preview"><img src="screenshots/templates.jpg" alt="Reusable activity templates" width="498" height="1080" loading="lazy" decoding="async"></div>
-            </div>
+  <main>
+  <header class="hero" id="top">
+    <div class="wrap">
+      <div>
+        <h1>The practice app<br><span class="accent">for social dancers.</span></h1>
+        <p class="lead">Break down your songs, learn moves from video, keep every move you learn and find your next social. All in one app, for any dance style.</p>
+      <div class="stores">
+        <a class="store" href="https://apps.apple.com/app/dancing-feet/id6752291467"><img src="/assets/img/badges/app-store.svg" alt="Download on the App Store" width="162" height="54"></a>
+        <a class="store" href="https://play.google.com/store/apps/details?id=com.elvirdzeko.dancingfeet"><img src="/assets/img/badges/google-play.svg" alt="Get it on Google Play" width="182" height="54"></a>
+      </div>
+        <p class="fine">Free to download on iPhone, iPad and Android.</p>
+        <div class="chips">
+          <a class="chip" href="#music">Music tools</a><a class="chip" href="#video">Video tools</a><a class="chip" href="#moves">Move library</a><a class="chip" href="#practice">Practice routines</a><a class="chip" href="#social">Events</a><a class="chip" href="#goals">Goals</a><a class="chip" href="#goals">Streaks and stats</a>
         </div>
-    </section>
+      </div>
+      <div class="fan">
+        <div class="glow" aria-hidden="true"></div>
+        <div class="phone p2"><img src="/assets/img/screens/mixer.jpg" alt="Song mixer with vocals, drums and bass on their own sliders" width="600" height="1304" decoding="async"></div>
+        <div class="phone p3"><img src="/assets/img/screens/moves.jpg" alt="Move library with video thumbnails" width="600" height="1304" decoding="async"></div>
+        <div class="phone p1"><img src="/assets/img/screens/home.jpg" alt="Home screen showing five dance days this month" width="600" height="1304" decoding="async" fetchpriority="high"></div>
+      </div>
+    </div>
+  </header>
 
-    <section class="features" id="features">
-        <h2>Everything in one place</h2>
-        <p class="sub">Plan your week, keep track of classes and socials, and grow your skills — all from a single, focused app.</p>
-        <div class="feature-grid">
-            <div class="feature-card">
-                <h3>Track activities</h3>
-                <p>Log classes, socials, and solo practice in one place, and see everything that's coming up at a glance.</p>
-            </div>
-            <div class="feature-card">
-                <h3>Set goals</h3>
-                <p>Break big ambitions into milestones and tasks, and watch your progress build over the weeks.</p>
-            </div>
-            <div class="feature-card">
-                <h3>Explore events</h3>
-                <p>Discover congresses, workshops, and socials near you, and save the ones you don't want to miss.</p>
-            </div>
-            <div class="feature-card">
-                <h3>Share with friends</h3>
-                <p>Share activities and events with friends in a tap, and see who's going before you sign up.</p>
-            </div>
-            <div class="feature-card">
-                <h3>Build workouts</h3>
-                <p>Create structured workouts and drill your moves with reusable practice routines and templates.</p>
-            </div>
-            <div class="feature-card">
-                <h3>For teachers</h3>
-                <p>Plan a whole semester, organize your classes and collections, and keep every student on track.</p>
-            </div>
-        </div>
-    </section>
+  <div class="strip" id="features">
+    <div class="wrap">
+      <div><b>Practice with your music</b><p>Hear the rhythm in any song.</p></div>
+      <div><b>Learn from any video</b><p>Slow it down and repeat the hard parts.</p></div>
+      <div><b>Never lose a move</b><p>All your moves in one place.</p></div>
+      <div><b>Go out and dance</b><p>Socials, parties and festivals near you.</p></div>
+    </div>
+  </div>
 
-    <footer>
-        <div class="footer-links">
-            <a href="support.html">Support</a>
-            <a href="policy.html">Privacy Policy</a>
-            <a href="terms.html">Terms of Service</a>
-            <a href="account-deletion.html">Account Deletion</a>
+  <section class="row" id="music">
+    <div class="wrap">
+      <div class="media"><div class="phone"><img src="/assets/img/screens/mixer.jpg" alt="Song mixer with separate instrument tracks and tempo control" width="600" height="1304" loading="lazy" decoding="async"></div></div>
+      <div>
+        <p class="kicker">Music tools</p>
+        <h2>Hear each part<br>on its own.</h2>
+        <p class="intro">Split, slow down and save the parts of a song you need.</p>
+        <ul class="points">
+          <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12h2M6 8v8M10 5v14M14 8v8M18 10v4M22 12h0"/></svg></span><div><b>Split songs</b><p>Isolate vocals, drums or instruments so you can hear the rhythm clearly.</p></div></li>
+          <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b>Slow down</b><p>Practice at a pace your feet can keep up with, then build back up to full speed.</p></div></li>
+          <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 0 1 4-4h12M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 0 1-4 4H4"/></svg></span><div><b>Create loops</b><p>Loop the section you’re working on.</p></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="wide" id="video">
+    <div class="wrap">
+      <div class="center">
+        <p class="kicker">Video tools</p>
+        <h2>Learn moves from video.</h2>
+        <p class="intro">Watch a move slowly, mirror it and repeat it until it sticks.</p>
+      </div>
+      <div class="vgrid">
+        <figure class="player"><img src="/assets/img/screens/player.jpg" alt="A move video with a loop set and the speed, loop, mirror and draw tools" width="900" height="731" loading="lazy" decoding="async"></figure>
+        <div class="tiles">
+          <div class="card tile"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg></span><b>Slow it down</b><p>See every step clearly. Speed it back up once your feet know the way.</p></div>
+          <div class="card tile"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M8 7 4 12l4 5M16 7l4 5-4 5"/></svg></span><b>Mirror it</b><p>Flip the video so the teacher’s left is your left, and follow along.</p></div>
+          <div class="card tile"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 0 1 4-4h12M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 0 1-4 4H4"/></svg></span><b>Repeat the hard part</b><p>Loop just the section you are learning until it feels natural.</p></div>
+          <div class="card tile"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></span><b>Mark it up</b><p>Note where the feet go, so you remember the details next time.</p></div>
         </div>
-        <div class="footer-bottom">
-            <p>&copy; 2026 Dancing Feet. All rights reserved.</p>
-            <p>Contact: <a href="mailto:info@xyzeee.io">info@xyzeee.io</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="row flip pink" id="moves">
+    <div class="wrap">
+      <div class="media"><div class="phone"><img src="/assets/img/screens/moves.jpg" alt="Grid of saved moves with style and level tags" width="600" height="1304" loading="lazy" decoding="async"></div></div>
+      <div>
+        <p class="kicker">Your move library</p>
+        <h2>Save every move<br>you learn.</h2>
+        <p class="intro">Turn the videos you film at classes and bootcamps into an organized practice library you’ll actually use.</p>
+        <ul class="points">
+          <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg></span><div><b>Out of your camera roll</b><p>Give every video a name, style and collection so it never gets buried in your phone.</p></div></li>
+          <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span><div><b>Track your progress</b><p>Rate each move and see how you improve over time.</p></div></li>
+          <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><div><b>Find it in seconds</b><p>Filter by style, level or tags so your practice videos are ready when you need them.</p></div></li>
+          <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg></span><div><b>Link songs and loops</b><p>Pair moves with their song or loop so you practice right on the music.</p></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="row shade" id="practice">
+    <div class="wrap">
+      <div class="media"><div class="phone"><img src="/assets/img/screens/workout.jpg" alt="A practice routine in progress with friends and a list of exercises" width="600" height="1304" loading="lazy" decoding="async"></div></div>
+      <div>
+        <p class="kicker">Practice routines</p>
+        <h2>Practice with a plan,<br>not a guess.</h2>
+        <p class="intro">Turn your moves and songs into a routine you can follow, alone or with friends.</p>
+        <ul class="points">
+          <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></span><div><b>Build your routine</b><p>Combine moves, songs and drills into a workout you can reuse.</p></div></li>
+          <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg></span><div><b>Press play and follow along</b><p>Spend your practice time dancing, not deciding.</p></div></li>
+          <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"/></svg></span><div><b>Practice together</b><p>Bring your practice partners into the same session.</p></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="pair" id="social">
+    <div class="wrap">
+      <div class="center">
+        <p class="kicker">Out on the dance floor</p>
+        <h2>Find places to go dancing,<br>and who’s going.</h2>
+        <p class="intro">Practice is only half of it. See what’s on this week and go with your friends.</p>
+      </div>
+      <div class="cards">
+        <div class="card lit">
+          <div>
+            <h3>Socials, parties and festivals near you</h3>
+            <p>Discover where to dance this week and save the events you want to go to.</p>
+            <ul class="dots"><li>Socials and parties nearby</li><li>Festivals to plan ahead for</li><li>Your saved events in one place</li></ul>
+          </div>
+          <div class="phone cut"><img src="/assets/img/screens/explore.jpg" alt="Explore screen with nearby dance events" width="600" height="1304" loading="lazy" decoding="async"></div>
         </div>
-    </footer>
+        <div class="card lit">
+          <div>
+            <h3>Dance with your friends</h3>
+            <p>Follow your dance friends and see where they’re going before you head out.</p>
+            <ul class="dots"><li>Follow your dance friends</li><li>See who’s going</li><li>Practice together</li></ul>
+          </div>
+          <div class="phone cut"><img src="/assets/img/screens/friends.jpg" alt="Friends list" width="600" height="1304" loading="lazy" decoding="async"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="goals" id="goals">
+    <div class="wrap">
+      <div class="text">
+        <p class="kicker">Goals and progress</p>
+        <h2>Set a goal and tick it off.</h2>
+        <p class="intro">Turn “I should dance more” into a clear goal and watch your progress add up.</p>
+        <ul class="rows">
+          <li><b>Pick your goal.</b> More socials, new moves or regular practice.</li>
+          <li><b>Log it in a tap.</b> No notebook or spreadsheet needed.</li>
+          <li><b>See how you grow.</b> Your streaks and stats show how far you have come.</li>
+        </ul>
+      </div>
+      <div class="phone cut"><img src="/assets/img/screens/goal.jpg" alt="Goal details with milestones and a monthly target" width="600" height="1304" loading="lazy" decoding="async"></div>
+      <div class="phone cut stats"><img src="/assets/img/screens/stats.jpg" alt="Stats with total time danced" width="600" height="1304" loading="lazy" decoding="async"></div>
+    </div>
+  </section>
+
+  <section class="cta" id="download">
+    <div class="wrap">
+      <img class="app" src="/assets/img/icon.png" alt="Dancing Feet app icon" width="88" height="88" loading="lazy">
+      <h2>Your next social<br><span class="accent">starts with practice.</span></h2>
+      <p class="lead">Practice your songs and moves, keep track of what you learn and find places to go dancing. All in one free app.</p>
+      <div class="stores">
+        <a class="store" href="https://apps.apple.com/app/dancing-feet/id6752291467"><img src="/assets/img/badges/app-store.svg" alt="Download on the App Store" width="162" height="54"></a>
+        <a class="store" href="https://play.google.com/store/apps/details?id=com.elvirdzeko.dancingfeet"><img src="/assets/img/badges/google-play.svg" alt="Get it on Google Play" width="182" height="54"></a>
+      </div>
+      <p class="fine">Free to download on iPhone, iPad and Android.</p>
+    </div>
+  </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <nav class="links" aria-label="Footer">
+        <a href="/support.html">Support</a>
+        <a href="/policy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+        <a href="/account-deletion.html">Account Deletion</a>
+      </nav>
+      <p>&copy; 2026 Dancing Feet &middot; <a href="mailto:info@xyzeee.io">info@xyzeee.io</a></p>
+    </div>
+  </footer>
+
 </body>
 </html>
