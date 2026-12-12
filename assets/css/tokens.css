@@ -64,6 +64,8 @@
   --df-r-md: 20px;
   --df-r-lg: 28px;
   --df-r-pill: 999px;
+  --df-shadow-btn: inset 0 1px 0 #fff, 0 0 0 1px rgba(255, 255, 255, .25), 0 8px 24px -10px rgba(255, 255, 255, .35);
+  --df-shadow-icon: 0 20px 50px -14px rgba(232, 67, 106, .45);
   --df-shadow-lift: 0 40px 80px -24px rgba(0, 0, 0, .9);
   --df-blur: blur(14px);
   --df-ease: .2s ease;

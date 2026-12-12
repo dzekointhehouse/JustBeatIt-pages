@@ -12,7 +12,7 @@ and the app feel like one product.
 | `assets/css/tokens.css` | Every color, size, space, radius and effect, as `--df-*` variables. The only place a hex value belongs. |
 | `assets/css/site.css` | Shared components (nav, buttons, store badges, chips, phone frame, cards, footer) and the two page templates below. |
 | `assets/css/home.css` | Homepage-only layout (hero, feature rows, goals strip, final CTA). |
-| `assets/img/` | Screenshots (`screens/`), store badges (`badges/`), icons and the social preview image (`og.png`). |
+| `assets/img/` | Screenshots (`screens/`), store badges (`badges/`), icons and the social preview image (`og.jpg`). |
 
 **Every page links `tokens.css` and `site.css`**, plus Poppins (400, 500, 600, 700), the favicon
 and `<meta name="theme-color" content="#08090b">`. Use absolute paths (`/assets/...`) so pages in
@@ -75,6 +75,6 @@ subfolders such as `/share/` work. Don't add page-level `<style>` blocks; add a 
 ## Images and meta
 
 - Every image has meaningful `alt` text, `width` and `height`.
-- `og.png` (1200 x 630) is the social preview. Regenerate it when the hero changes.
+- `og.jpg` (1200 x 630) is the social preview. Regenerate it when the hero changes.
 - The homepage carries `apple-itunes-app` (App Store ID 6752291467), canonical, Open Graph and
   Twitter tags. New pages should at least have a title, description and canonical.
