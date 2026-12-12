@@ -7,9 +7,8 @@
   <meta name="apple-itunes-app" content="app-id=6752291467, app-argument=https://dancingfeet.app/share/organizer">
   <link rel="icon" href="/assets/img/favicon.png">
   <meta name="theme-color" content="#08090b">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" media="print" onload="this.media='all'">
+  <link rel="preload" href="/assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/site.css">
 </head>
@@ -19,7 +18,7 @@
     <h1>Dancing Feet</h1>
     <p>Someone shared a dance event with you.</p>
     <a id="open-app" class="btn btn-primary btn-lg" href="#">Open in App</a>
-    <a id="store-link" class="btn btn-ghost btn-lg" href="#">Don't have the app? Download it</a>
+    <a id="store-link" class="btn btn-ghost btn-lg" href="#">Don’t have the app? Download it</a>
   </div>
   <script>
     (function() {
@@ -31,12 +30,12 @@
 
       if (isIOS) {
         storeLink.href = 'https://apps.apple.com/app/dancing-feet/id6752291467';
-        storeLink.textContent = "Don't have the app? App Store";
+        storeLink.textContent = "Don’t have the app? App Store";
         openApp.href = storeLink.href;
         openApp.textContent = 'Download on the App Store';
       } else {
         storeLink.href = 'https://play.google.com/store/apps/details?id=com.elvirdzeko.dancingfeet';
-        storeLink.textContent = "Don't have the app? Google Play";
+        storeLink.textContent = "Don’t have the app? Google Play";
         openApp.href = 'intent://dancingfeet.app/share/organizer' + query
           + '#Intent;scheme=https;package=com.elvirdzeko.dancingfeet;end';
       }

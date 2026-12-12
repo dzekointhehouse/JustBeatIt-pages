@@ -14,10 +14,13 @@ and the app feel like one product.
 | `assets/css/home.css` | Homepage-only layout (hero, feature rows, goals strip, final CTA). |
 | `assets/img/` | Screenshots (`screens/`), store badges (`badges/`), icons and the social preview image (`og.jpg`). |
 
-**Every page links `tokens.css` and `site.css`**, plus Poppins (400, 500, 600, 700), the favicon
+**Every page links `tokens.css` and `site.css`**, preloads `/assets/fonts/poppins-400.woff2` and `-600`, and adds the favicon
 and `<meta name="theme-color" content="#08090b">`. Use absolute paths (`/assets/...`) so pages in
 subfolders such as `/share/` work. Don't add page-level `<style>` blocks; add a component to
 `site.css`, or a page stylesheet next to `home.css` if it really is one page only.
+
+Fonts are self-hosted in `assets/fonts/` (Poppins, SIL Open Font License). Don't link Google Fonts or
+other font CDNs: they share visitors' IP addresses with a third party.
 
 ## Page templates
 
@@ -67,7 +70,7 @@ subfolders such as `/share/` work. Don't add page-level `<style>` blocks; add a 
 
 - Speak to the dancer's benefit, not the feature's mechanics. Keep details out so the copy stays
   true when a feature changes ("Slow it down and repeat the hard parts", not tempo ranges).
-- Sentence case. Headlines end with a period.
+- Sentence case. Page and section headlines (h1, h2) end with a period; card titles don't.
 - US spelling, no Oxford comma, curly apostrophes (’).
 - One idea per sentence; lead-ins of two or three words.
 - Don't market features that aren't ready for everyone (the teacher tools are off the site for now).

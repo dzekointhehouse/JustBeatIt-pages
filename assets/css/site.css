@@ -166,7 +166,7 @@ body.doc { min-height: 100vh; display: flex; flex-direction: column; }
 .doc .step-number {
   flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
   font-weight: 600; font-size: var(--df-small); color: var(--df-text);
-  background: linear-gradient(135deg, var(--df-pink), var(--df-purple));
+  background: var(--df-pink);
 }
 
 /* ---------- Hand-off pages (share links that open the app) ---------- */
