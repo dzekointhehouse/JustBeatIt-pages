@@ -38,7 +38,7 @@
 .media { position: relative; display: flex; justify-content: center; }
 .media .phone { width: 300px; z-index: 1; }
 .media::before {
-  content: ""; position: absolute; width: 440px; height: 440px; max-width: 100%; top: 50%; left: 50%;
+  content: ""; position: absolute; width: min(440px, 100%); aspect-ratio: 1; top: 50%; left: 50%;
   transform: translate(-50%, -50%); border-radius: 50%; filter: blur(10px);
   background: radial-gradient(closest-side, var(--g, var(--df-glow-purple)), transparent);
 }

@@ -165,7 +165,7 @@ body.doc { min-height: 100vh; display: flex; flex-direction: column; }
 .doc .step { display: flex; gap: 14px; align-items: center; padding: 14px 16px; border-radius: var(--df-r-sm); background: var(--df-fill); border: 1px solid var(--df-line); color: var(--df-text-soft); }
 .doc .step-number {
   flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
-  font-weight: 600; font-size: var(--df-small); color: var(--df-text);
+  font-weight: 600; font-size: var(--df-small); color: var(--df-btn-ink);
   background: var(--df-pink);
 }
 

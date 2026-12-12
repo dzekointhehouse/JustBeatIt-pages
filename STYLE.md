@@ -9,7 +9,7 @@ and the app feel like one product.
 
 | File | What it holds |
 |---|---|
-| `assets/css/tokens.css` | Every color, size, space, radius and effect, as `--df-*` variables. The only place a hex value belongs. |
+| `assets/css/tokens.css` | Every color, size, space, radius and effect, as `--df-*` variables. Brand colors and surfaces live only here; a one-off gradient stop may stay literal. |
 | `assets/css/site.css` | Shared components (nav, buttons, store badges, chips, phone frame, cards, footer) and the two page templates below. |
 | `assets/css/home.css` | Homepage-only layout (hero, feature rows, goals strip, final CTA). |
 | `assets/img/` | Screenshots (`screens/`), store badges (`badges/`), icons and the social preview image (`og.jpg`). |
