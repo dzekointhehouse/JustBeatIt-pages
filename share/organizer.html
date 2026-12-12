@@ -16,33 +16,37 @@
   <div class="container">
     <img class="app-icon" src="/assets/img/icon.png" alt="" width="76" height="76">
     <h1>Dancing Feet</h1>
-    <p>Someone shared a dance event with you.</p>
+    <p id="note">Someone shared a dance event with you.</p>
     <a id="open-app" class="btn btn-primary btn-lg" href="#">Open in App</a>
     <a id="store-link" class="btn btn-ghost btn-lg" href="#">Don’t have the app? Download it</a>
   </div>
   <script>
     (function() {
-      var ua = navigator.userAgent || navigator.vendor || window.opera;
-      var isIOS = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
+      var ua = navigator.userAgent || '';
+      // iPadOS 13+ reports itself as a Mac, so also check for touch
+      var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      var isAndroid = /Android/i.test(ua);
       var storeLink = document.getElementById('store-link');
       var openApp = document.getElementById('open-app');
-      var query = window.location.search;
+      var note = document.getElementById('note');
 
-      if (isIOS) {
-        storeLink.href = 'https://apps.apple.com/app/dancing-feet/id6752291467';
-        storeLink.textContent = "Don’t have the app? App Store";
-        openApp.href = storeLink.href;
-        openApp.textContent = 'Download on the App Store';
-      } else {
+      if (isAndroid) {
         storeLink.href = 'https://play.google.com/store/apps/details?id=com.elvirdzeko.dancingfeet';
         storeLink.textContent = "Don’t have the app? Google Play";
-        openApp.href = 'intent://dancingfeet.app/share/organizer' + query
+        openApp.href = 'intent://dancingfeet.app/share/organizer' + window.location.search
           + '#Intent;scheme=https;package=com.elvirdzeko.dancingfeet;end';
-      }
-
-      // Auto-attempt to open the app
-      if (!isIOS) {
         window.location.href = openApp.href;
+      } else if (isIOS) {
+        // With the app installed iOS opens it from the link itself, so this page means it is missing
+        openApp.href = 'https://apps.apple.com/app/dancing-feet/id6752291467';
+        openApp.textContent = 'Download on the App Store';
+        storeLink.hidden = true;
+      } else {
+        note.textContent = 'Open this link on your phone to see it in the app, or get Dancing Feet first.';
+        openApp.href = 'https://apps.apple.com/app/dancing-feet/id6752291467';
+        openApp.textContent = 'Download on the App Store';
+        storeLink.href = 'https://play.google.com/store/apps/details?id=com.elvirdzeko.dancingfeet';
+        storeLink.textContent = 'Get it on Google Play';
       }
     })();
   </script>

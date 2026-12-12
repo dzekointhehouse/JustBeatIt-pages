@@ -20,14 +20,18 @@
   </div>
   <script>
     (function() {
-      var ua = navigator.userAgent || navigator.vendor || window.opera;
+      var ua = navigator.userAgent || '';
+      var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
       var link = document.getElementById('store-link');
-      if (/iPad|iPhone|iPod/.test(ua) && !window.MSStream) {
+      if (isIOS) {
         link.href = 'https://apps.apple.com/app/dancing-feet/id6752291467';
         link.textContent = 'Download on the App Store';
-      } else {
+      } else if (/Android/i.test(ua)) {
         link.href = 'https://play.google.com/store/apps/details?id=com.elvirdzeko.dancingfeet';
         link.textContent = 'Get it on Google Play';
+      } else {
+        link.href = '/#download';
+        link.textContent = 'Get the app';
       }
     })();
   </script>
