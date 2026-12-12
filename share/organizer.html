@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-deeplink="/share/organizer">
 <head>
+  <script src="/assets/js/share.js"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dancing Feet - Dance Event</title>
@@ -16,39 +17,10 @@
   <div class="container">
     <img class="app-icon" src="/assets/img/icon.png" alt="" width="76" height="76">
     <h1>Dancing Feet</h1>
-    <p id="note">Someone shared a dance event with you.</p>
-    <a id="open-app" class="btn btn-primary btn-lg" href="#">Open in App</a>
-    <a id="store-link" class="btn btn-ghost btn-lg" href="#">Don’t have the app? Download it</a>
+    <p>Someone shared a dance event with you. <span data-show="desktop">Open this link on your phone to see it in the app.</span></p>
+    <a id="open-app" class="btn btn-primary btn-lg" data-show="android" href="#">Open in App</a>
+    <a class="btn btn-primary btn-lg" data-show="ios desktop" href="https://apps.apple.com/app/dancing-feet/id6752291467">Download on the App Store</a>
+    <a class="btn btn-ghost btn-lg" data-show="android desktop" href="https://play.google.com/store/apps/details?id=com.elvirdzeko.dancingfeet">Get it on Google Play</a>
   </div>
-  <script>
-    (function() {
-      var ua = navigator.userAgent || '';
-      // iPadOS 13+ reports itself as a Mac, so also check for touch
-      var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-      var isAndroid = /Android/i.test(ua);
-      var storeLink = document.getElementById('store-link');
-      var openApp = document.getElementById('open-app');
-      var note = document.getElementById('note');
-
-      if (isAndroid) {
-        storeLink.href = 'https://play.google.com/store/apps/details?id=com.elvirdzeko.dancingfeet';
-        storeLink.textContent = "Don’t have the app? Google Play";
-        openApp.href = 'intent://dancingfeet.app/share/organizer' + window.location.search
-          + '#Intent;scheme=https;package=com.elvirdzeko.dancingfeet;end';
-        window.location.href = openApp.href;
-      } else if (isIOS) {
-        // With the app installed iOS opens it from the link itself, so this page means it is missing
-        openApp.href = 'https://apps.apple.com/app/dancing-feet/id6752291467';
-        openApp.textContent = 'Download on the App Store';
-        storeLink.hidden = true;
-      } else {
-        note.textContent = 'Open this link on your phone to see it in the app, or get Dancing Feet first.';
-        openApp.href = 'https://apps.apple.com/app/dancing-feet/id6752291467';
-        openApp.textContent = 'Download on the App Store';
-        storeLink.href = 'https://play.google.com/store/apps/details?id=com.elvirdzeko.dancingfeet';
-        storeLink.textContent = 'Get it on Google Play';
-      }
-    })();
-  </script>
 </body>
 </html>
